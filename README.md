@@ -1,6 +1,6 @@
 # Golden — Forex Practice Desk
 
-Golden is a browser-based practice tool for reviewing forex trade ideas, testing an automatic paper-trading robot, and keeping a practice journal. It does not connect to a broker, place orders, or promise profitable signals.
+Golden's browser app is a practice tool for reviewing forex ideas and testing a simulated robot; it does not connect to a broker or place orders. A separate MT5 Expert Advisor source file is documented below. No part of Golden promises profitable signals.
 
 ## Try it in three steps
 
@@ -35,3 +35,11 @@ npm test
 Golden's checklist is rule-based and educational. It does not analyze chart images, use an AI model, provide financial advice, forecast market movements, or guarantee a win. Foreign-exchange trading is risky. The journal is simulated only; do not treat a checklist pass as a recommendation to trade real money.
 
 The demo robot is **not AI** and does **not** receive real market data. Its automatic buy/sell examples use a synthetic price series, so results do not represent actual forex performance.
+
+## MT5 Expert Advisor source
+
+`mt5/GoldenTrendSupportEA.mq5` is a separate MetaTrader 5 Expert Advisor based on the supplied trend/support-resistance rules. It defines trend as 50/200 EMA alignment, support/resistance as confirmed swing points in the last 30 bars, and confirmation as an engulfing candle or pin bar. It aims at 2R or more and enforces a maximum 0.5% equity risk per entry, one Golden position at a time, and a pause after two consecutive losing trades. Press **RESET LOSS PAUSE** on the chart to resume manually. It uses the symbol and timeframe of the chart where it is attached.
+
+**It is not AI and does not guarantee accurate signals or profit.** Start with `RunMode = GOLDEN_DEMO_ONLY`. Real-account orders are blocked unless both `RunMode = GOLDEN_LIVE_ALLOWED` and `ConfirmLiveTrading = true` are explicitly set in EA inputs. Use only after compiling in MetaEditor and thoroughly testing in the JustMarkets MT5 Strategy Tester and a demo account. Run one instance on one chart at a time; to try another supported instrument, move the EA to that broker's chart for the instrument. Broker contract sizes, spreads, slippage, gaps, commissions, and execution can make actual loss larger than the estimate or intended stop.
+
+To install: in MT5 choose **File → Open Data Folder → MQL5 → Experts**, copy `GoldenTrendSupportEA.mq5` into that folder, open it in MetaEditor, compile with **F7**, then attach it to a chart. Do not send anyone your account password or trading credentials.
