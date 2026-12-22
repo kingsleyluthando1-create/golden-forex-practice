@@ -167,6 +167,22 @@ form.addEventListener("submit", (event) => {
   renderAnalysis(values, analysis);
 });
 
+$("#load-example").addEventListener("click", () => {
+  $("#pair").value = "EUR/USD";
+  $("#timeframe").value = "4h";
+  $("#direction").value = "long";
+  $("#structure").value = "trend";
+  $("#entry").value = "1.10000";
+  $("#stop").value = "1.09500";
+  $("#target").value = "1.11000";
+  $("#balance").value = "1000";
+  $("#risk-percent").value = "1";
+  $("#notes").value = "Demo numbers only — not current market prices or a recommendation.";
+  updateRiskEstimate();
+  form.requestSubmit();
+  $("#analysis-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
 function updateRiskEstimate() {
   const amount = estimateRiskAmount($("#balance").value, $("#risk-percent").value);
   $("#risk-amount").textContent = amount === null ? "Enter balance to estimate" : `About ${amount.toFixed(2)} at risk (paper only)`;

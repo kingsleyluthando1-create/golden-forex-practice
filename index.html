@@ -24,6 +24,11 @@
         <aside class="notice"><strong>Risk reminder</strong><p>Golden cannot predict markets or guarantee profit. This version does not connect to a broker or place real orders.</p></aside>
       </section>
 
+      <section class="quick-start">
+        <div><p class="eyebrow">NEW HERE? START WITH A DEMO</p><p>Load a made-up example, read Golden’s checklist, then try saving it to your paper journal. <strong>It won’t place a trade.</strong></p></div>
+        <button id="load-example" class="demo-button" type="button">Load practice example <span>↓</span></button>
+      </section>
+
       <section class="workspace">
         <div class="panel setup-panel">
           <div class="panel-heading"><div><p class="eyebrow">01 / REVIEW YOUR SETUP</p><h2>Chart & trade idea</h2></div><span class="step-number">01</span></div>
@@ -48,13 +53,13 @@
             </div>
             <label class="full-label">Chart notes<textarea id="notes" rows="3" placeholder="What do you see? For example: higher highs on 4h, price near support, waiting for candle close…"></textarea></label>
             <div class="risk-row"><label for="risk-percent">Practice risk per idea</label><div class="risk-input"><input id="risk-percent" type="number" min="0.1" max="2" step="0.1" value="1"><span>%</span></div><span id="risk-amount" class="risk-amount">Enter balance to estimate</span></div>
-            <button class="primary-button" type="submit">Review setup <span>→</span></button>
+            <button class="primary-button" type="submit">Review my setup <span>→</span></button>
           </form>
         </div>
 
-        <aside class="panel analysis-panel">
+        <aside class="panel analysis-panel" id="analysis-panel">
           <div class="panel-heading"><div><p class="eyebrow">02 / RULE-BASED CHECK</p><h2>Golden’s review</h2></div><span class="step-number">02</span></div>
-          <div id="analysis-empty" class="empty-analysis"><div class="sparkle">✳</div><h3>Your checklist will appear here</h3><p>Enter an idea and Golden will check price direction, stop placement, and your potential reward-to-risk ratio.</p></div>
+          <div id="analysis-empty" class="empty-analysis"><div class="sparkle">✳</div><h3>Your checklist will appear here</h3><p>Tap “Load practice example” or enter your own practice prices, then press “Review my setup.”</p></div>
           <div id="analysis-result" hidden aria-live="polite"></div>
           <div class="disclaimer"><span>ⓘ</span><p>This is a rule-based practice checklist, not AI image recognition, financial advice, or a prediction of future prices.</p></div>
         </aside>
