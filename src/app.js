@@ -1,4 +1,5 @@
 import { analyzeSetup, calculatePaperResult, estimateRiskAmount } from "./analysis.js";
+import { advancePaperRobot, createRobotState } from "./paper-robot.js";
 
 const $ = (selector) => document.querySelector(selector);
 const form = $("#setup-form");
@@ -6,6 +7,33 @@ const storageKey = "golden-paper-journal-v1";
 let currentAnalysis = null;
 let chartDataUrl = null;
 let toastTimer;
+let robotState = loadRobotState();
+let robotTimer = null;
+
+function loadRobotState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("golden-demo-robot-v1") || "null");
+    if (saved && Array.isArray(saved.prices) && Array.isArray(saved.trades) && Array.isArray(saved.log)) {
+      return {
+        ...saved,
+        running: false,
+        closedTradeCount: Number.isInteger(saved.closedTradeCount) ? saved.closedTradeCount : saved.trades.length,
+      };
+    }
+  } catch {
+    showToast("Could not load the saved demo robot. Reset it to start again.");
+  }
+  return createRobotState();
+}
+
+function saveRobotState() {
+  try {
+    const { running, ...saved } = robotState;
+    localStorage.setItem("golden-demo-robot-v1", JSON.stringify(saved));
+  } catch {
+    showToast("Could not save the demo robot state in this browser.");
+  }
+}
 
 function readJournal() {
   try {
@@ -117,6 +145,70 @@ function renderJournal() {
   }).join("");
 }
 
+function renderRobot() {
+  const prices = robotState.prices;
+  const min = Math.min(...prices);
+  const max = Math.max(...prices);
+  const span = max - min || 1;
+  const points = prices.map((price, index) => {
+    const x = index / Math.max(prices.length - 1, 1) * 600;
+    const y = 160 - (price - min) / span * 140;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+  const [lastX, lastY] = points.at(-1).split(",");
+  $("#robot-line").setAttribute("points", points.join(" "));
+  $("#robot-dot").setAttribute("cx", lastX);
+  $("#robot-dot").setAttribute("cy", lastY);
+  $("#robot-price").textContent = prices.at(-1).toFixed(5);
+  $("#robot-state").textContent = robotState.running ? "RUNNING · DEMO" : "PAUSED";
+  $("#robot-state").classList.toggle("running", robotState.running);
+  $("#robot-balance").textContent = `${robotState.balance.toFixed(2)} demo units`;
+  $("#robot-trade-count").textContent = String(robotState.closedTradeCount);
+  $("#robot-position").textContent = robotState.openTrade
+    ? `${robotState.openTrade.direction === "long" ? "BUY" : "SELL"} @ ${robotState.openTrade.entry.toFixed(5)} · SL ${robotState.openTrade.stop.toFixed(5)} · TP ${robotState.openTrade.target.toFixed(5)}`
+    : "None";
+  $("#robot-signal").textContent = robotState.lastSignal;
+  $("#robot-toggle").innerHTML = robotState.running
+    ? 'Pause demo robot <span>Ⅱ</span>'
+    : 'Start demo robot <span>▶</span>';
+  $("#robot-log").innerHTML = robotState.log.map((item) =>
+    `<li><span>Bar ${item.tick}</span>${escapeHtml(item.text)}</li>`).join("");
+}
+
+function advanceRobot() {
+  robotState = advancePaperRobot(robotState);
+  saveRobotState();
+  renderRobot();
+}
+
+function stopRobot() {
+  if (robotTimer !== null) clearInterval(robotTimer);
+  robotTimer = null;
+  robotState.running = false;
+  renderRobot();
+}
+
+$("#robot-toggle").addEventListener("click", () => {
+  if (robotState.running) {
+    stopRobot();
+    return;
+  }
+  robotState.running = true;
+  renderRobot();
+  robotTimer = setInterval(advanceRobot, 1200);
+});
+
+$("#robot-step").addEventListener("click", () => {
+  if (!robotState.running) advanceRobot();
+});
+
+$("#robot-reset").addEventListener("click", () => {
+  stopRobot();
+  robotState = createRobotState();
+  saveRobotState();
+  renderRobot();
+});
+
 function formatPrice(price) {
   return Number(price).toPrecision(6);
 }
@@ -226,6 +318,7 @@ $("#clear-journal").addEventListener("click", () => {
   if (!readJournal().length) return;
   if (confirm("Clear all Golden paper journal entries saved in this browser?") && saveJournal([])) {
     renderJournal();
+    renderRobot();
     showToast("Paper journal cleared.");
   }
 });

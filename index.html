@@ -25,7 +25,7 @@
       </section>
 
       <section class="quick-start">
-        <div><p class="eyebrow">NEW HERE? START WITH A DEMO</p><p>Load a made-up example, read Golden’s checklist, then try saving it to your paper journal. <strong>It won’t place a trade.</strong></p></div>
+        <div><p class="eyebrow">NEW HERE? START WITH A DEMO</p><p>Load a made-up example, or scroll down to <strong>Golden demo robot</strong> and tap <strong>Start demo robot</strong> to watch automatic pretend trades.</p></div>
         <button id="load-example" class="demo-button" type="button">Load practice example <span>↓</span></button>
       </section>
 
@@ -65,8 +65,36 @@
         </aside>
       </section>
 
+      <section class="panel robot-panel" aria-labelledby="robot-title">
+        <div class="panel-heading"><div><p class="eyebrow">03 / AUTOMATIC PRACTICE ROBOT</p><h2 id="robot-title">Golden demo robot</h2></div><span class="mode-badge"><i></i> SIMULATED PRICES</span></div>
+        <div class="robot-warning"><strong>Practice only:</strong> this robot buys and sells against a made-up price stream. It does not use live prices, AI predictions, or a broker, and it cannot place real trades.</div>
+        <div class="robot-grid">
+          <div class="robot-chart-card">
+            <div class="robot-chart-heading"><div><small>SIMULATED EUR/USD</small><strong id="robot-price">—</strong></div><span id="robot-state" class="robot-state">PAUSED</span></div>
+            <svg id="robot-chart" class="robot-chart" viewBox="0 0 600 180" role="img" aria-label="Chart of simulated prices">
+              <path class="chart-grid" d="M0 45H600 M0 90H600 M0 135H600"></path>
+              <polyline id="robot-line" points="" fill="none" stroke="#e5b95c" stroke-width="2"></polyline>
+              <circle id="robot-dot" cx="0" cy="0" r="4" fill="#e5b95c"></circle>
+            </svg>
+            <div class="robot-controls">
+              <button id="robot-toggle" class="primary-button" type="button">Start demo robot <span>▶</span></button>
+              <button id="robot-step" class="demo-button" type="button">Next simulated candle</button>
+              <button id="robot-reset" class="text-button" type="button">Reset demo</button>
+            </div>
+            <p class="robot-signal" id="robot-signal" aria-live="polite">Waiting for the robot to start.</p>
+          </div>
+          <div class="robot-stats">
+          <div class="robot-stat"><span>DEMO BALANCE</span><strong id="robot-balance">1,000.00 demo units</strong></div>
+            <div class="robot-stat"><span>SIMULATED CLOSED TRADES</span><strong id="robot-trade-count">0</strong></div>
+            <div class="robot-stat"><span>OPEN DEMO POSITION</span><strong id="robot-position">None</strong></div>
+            <div class="robot-stat"><span>DEMO RISK PER TRADE</span><strong>1% · stop-loss</strong></div>
+          </div>
+        </div>
+        <div class="robot-activity"><strong>Robot activity</strong><ul id="robot-log" aria-live="polite"></ul></div>
+      </section>
+
       <section class="panel journal-panel">
-        <div class="panel-heading journal-heading"><div><p class="eyebrow">03 / PRACTICE & REFLECT</p><h2>Paper journal <span id="trade-count" class="count-pill">0</span></h2></div><button id="clear-journal" class="text-button" type="button">Clear journal</button></div>
+        <div class="panel-heading journal-heading"><div><p class="eyebrow">04 / PRACTICE & REFLECT</p><h2>Paper journal <span id="trade-count" class="count-pill">0</span></h2></div><button id="clear-journal" class="text-button" type="button">Clear journal</button></div>
         <div id="journal-empty" class="journal-empty">No paper ideas yet. Review a setup and add it to your journal to start tracking your process.</div>
         <div class="table-wrap" id="journal-table-wrap" hidden><table><thead><tr><th>PAIR / TIME</th><th>DIRECTION</th><th>ENTRY · STOP · TARGET</th><th>R:R</th><th>STATUS / RESULT</th><th></th></tr></thead><tbody id="journal-rows"></tbody></table></div>
       </section>
